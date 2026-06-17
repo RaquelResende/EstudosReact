@@ -1,6 +1,6 @@
-import { Button, StyleSheet, Text, View } from 'react-native';
+import { Button, StyleSheet, Text, Text1, View } from 'react-native';
 import { useState } from 'react';
-import { Image } from 'react-native';
+import { Image} from 'react-native';
 
 export default function ComponenteContador({
   tituloAumentar,
@@ -13,16 +13,15 @@ export default function ComponenteContador({
 
   return (
     <View style={styles.container}>
-      <Text style={styles.Text}>Contador: {contador}</Text>
-
-      <View style={styles.Conteiner2}>
-
-        <Text>Você CLICOU {}</Text>
-
-        <Image
+     <Text style={styles.Text1}>Primeiro texto</Text>
+       <Image
         source={{uri:imagem}}
         style={styles.imagem}
           />
+      <Text style={styles.Text}>Contador: {contador}</Text>
+    
+        <View style={styles.Conteiner3}>
+
         <Button
           title={tituloAumentar}
           onPress={() => setContador(contador + 1)}
@@ -36,8 +35,9 @@ export default function ComponenteContador({
           title={tituloZerar}
           onPress={() => setContador(0)}
         />
+        </View>
       </View>
-    </View>
+    
   );
 }
 
@@ -46,20 +46,29 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    color:"red",
+    
   },
-  Text:{
-    color: "pink",
-  },
-  Conteiner2:{
+ 
+  Conteiner3:{
     gap:3,
     flexDirection:"row",
-    justifyContent:"space-between",
-    
+    justifyContent:"space-evenly",
+  
+  },
+    Text1:{
+      marginBottom:20,
+    fontSize: 24,
+    color: "#ebebeb",
+  },
+   Text:{
+    justifyContent:"center",
+    color: "white",
+    padding:30,
     
   },
   imagem:{
-    width:50,
-    height: "auto",
+    width:350,
+    height: 150,
+    marginBottom:90,
   }
 });
